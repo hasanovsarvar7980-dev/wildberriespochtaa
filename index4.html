@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>wildberries| Проверка заказа</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial, sans-serif;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background: linear-gradient(135deg,#8e2de2,#ff0080);
+}
+
+.container{
+width:430px;
+}
+
+.box{
+background:white;
+padding:30px;
+border-radius:15px;
+text-align:center;
+box-shadow:0 15px 40px rgba(0,0,0,0.2);
+}
+
+input{
+width:90%;
+padding:12px;
+margin-top:10px;
+border-radius:8px;
+border:1px solid #ccc;
+}
+
+button{
+margin-top:15px;
+padding:10px 20px;
+background:#a100ff;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+
+button:hover{
+background:#7c00cc;
+}
+
+.result{
+margin-top:15px;
+text-align:left;
+font-size:14px;
+}
+
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+justify-content:center;
+align-items:center;
+}
+
+.modal-box{
+background:white;
+padding:25px;
+border-radius:12px;
+width:360px;
+position:relative;
+font-size:14px;
+line-height:1.5;
+}
+
+.close{
+position:absolute;
+top:10px;
+right:15px;
+cursor:pointer;
+font-weight:bold;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+<div class="box">
+
+<h2>Проверка заказа</h2>
+
+<input type="text" id="code" placeholder="Введите номер заказа">
+
+<br>
+
+<button onclick="checkOrder()">Проверить</button>
+
+<div class="result" id="result"></div>
+
+</div>
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+<div class="modal-box">
+<span class="close" onclick="closeModal()">X</span>
+<h3>Подробная информация</h3>
+
+<p>
+Здравствуйте Abdullayev lazizbek<br><br>
+
+Ваш заказ от 25 марта<br>
+прибыл по адресу:<br>
+Тульская область, улица Вадима Усова 1<br><br>
+
+Статус: Ожидает подтверждения получателя.<br><br>
+
+Просим клиента подтвердить получение заказа и повторно проверить статус на сайте.<br><br>
+
+После подтверждения вам будет предоставлен QR-код для получения.<br><br>
+
+Вес заказа: 9.6 кг.<br>
+Срок хранения до 03 марта.
+</p>
+
+</div>
+</div>
+
+<script>
+
+function checkOrder(){
+
+var code = document.getElementById("code").value;
+var result = document.getElementById("result");
+
+if(code === "48302"){
+
+result.innerHTML =
+"<b>Abdullayev lazizbek</b><br>\
+Телефон: +79997813308<br><br>\
+Заказ прибыл.<br><br>\
+<button onclick='openModal()'>Подробнее</button>";
+
+}else{
+
+result.innerHTML = "Номер заказа не найден";
+
+}
+
+}
+
+function openModal(){
+document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal(){
+document.getElementById("modal").style.display = "none";
+}
+
+</script>
+
+</body>
+</html>
